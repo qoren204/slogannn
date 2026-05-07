@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SloganSynth | 전문 브랜딩 솔루션</title>
+    <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/woff2/SUIT.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050507;
+            --card-bg: #0F0F14;
+            --text-main: #FFFFFF;
+            --text-dim: #9EA2A7;
+            --primary: #D4FF00;
+            --accent: #8B5CF6;
+            --border: rgba(255, 255, 255, 0.1);
+            --nav-bg: rgba(5, 5, 7, 0.95);
+            --sharp: 0px; 
+        }
+
+        [data-theme="light"] {
+            --bg: #FFFFFF;
+            --card-bg: #F1F3F5;
+            --text-main: #121212;
+            --text-dim: #4B4B4B;
+            --primary: #A2C400; 
+            --accent: #6D28D9;
+            --border: rgba(0, 0, 0, 0.15);
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'SUIT', sans-serif; transition: background-color 0.3s; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; overflow-x: hidden; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 10; }
+
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; position: sticky; top: 0; background: var(--nav-bg); backdrop-filter: blur(12px); z-index: 1000; border-bottom: 2px solid var(--primary); }
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 3px; cursor: pointer; text-shadow: 0 0 10px rgba(212, 255, 0, 0.4); }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-item { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; font-weight: 800; cursor: pointer; position: relative; text-transform: uppercase; }
+        .nav-item.active { color: var(--text-main); }
+        .nav-item.active::after { content: ""; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--primary); }
+        .theme-toggle { cursor: pointer; background: var(--primary); border: none; color: #000; padding: 0.4rem 0.8rem; font-weight: 900; font-size: 0.7rem; }
+
+        .page { display: none; padding: 6rem 0; position: relative; min-height: 90vh; }
+        .page.active { display: block; animation: slideUp 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Background Effects */
+        #page-gen::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 50px 50px; opacity: 0.2; z-index: -1; }
+        #page-ins::before { content: "SUCCESS VICTOR WINNER ICONIC SUCCESS VICTOR WINNER ICONIC"; position: fixed; top: 0; left: -10%; width: 120%; height: 120%; font-size: 15vw; font-weight: 900; color: var(--primary); opacity: 0.03; transform: rotate(-10deg); white-space: nowrap; pointer-events: none; z-index: -1; }
+        #page-val::after { content: ""; position: fixed; top: 50%; left: 50%; width: 60vw; height: 60vw; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity: 0.05; transform: translate(-50%, -50%); pointer-events: none; z-index: -1; }
+
+        .hero { margin-bottom: 5rem; }
+        .hero h1 { font-size: 4rem; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+        .brand-highlight { display: block; font-size: 6rem; margin-top: 0.5rem; background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 4s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .hero p { color: var(--text-dim); font-size: 1.1rem; margin-top: 2rem; border-left: 3px solid var(--accent); padding-left: 1.5rem; max-width: 600px; }
+
+        .generator-box { background: var(--card-bg); border: 1px solid var(--border); padding: 4rem; border-radius: var(--sharp); }
+        .label { display: block; font-size: 0.7rem; font-weight: 900; color: var(--accent); margin-bottom: 1.5rem; letter-spacing: 2px; }
+        input[type="text"] { width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--border); padding: 1rem 0; color: var(--text-main); font-size: 1.5rem; outline: none; margin-bottom: 4rem; }
+        input[type="text"]:focus { border-bottom-color: var(--primary); }
+
+        .tone-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); }
+        .tone-card { background: var(--card-bg); padding: 2rem 1rem; text-align: center; cursor: pointer; color: var(--text-dim); font-weight: 800; display: flex; flex-direction: column; gap: 0.8rem; align-items: center; justify-content: center; }
+        .tone-card.active { background: var(--primary); color: #000; }
+
+        .btn-main { width: 100%; background: var(--primary); color: #000; border: none; padding: 1.5rem; font-size: 1.1rem; font-weight: 900; cursor: pointer; margin-top: 3rem; text-transform: uppercase; clip-path: polygon(0 0, 95% 0, 100% 30%, 100% 100%, 5% 100%, 0 70%); }
+
+        .result-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1.5rem; border-left: 4px solid var(--primary); opacity: 0; }
+        
+        /* Grid Layout for Advantages */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .card-sharp { background: var(--card-bg); border: 1px solid var(--border); padding: 2.5rem; border-radius: var(--sharp); position: relative; overflow: hidden; }
+        .card-sharp h3 { font-size: 0.8rem; font-weight: 900; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+        .card-sharp .val-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-main); }
+        .card-sharp p { font-size: 0.95rem; color: var(--text-dim); line-height: 1.6; }
+
+        .list-box { margin-top: 4rem; padding: 3rem; border: 1px solid var(--accent); background: rgba(139, 92, 246, 0.05); }
+        .list-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .brand-highlight { font-size: 3.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .tone-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo" onclick="showPage('gen')">SloganSynth</div>
+            <div class="nav-links">
+                <div class="nav-item active" id="nav-gen" onclick="showPage('gen')">슬로건 생성</div>
+                <div class="nav-item" id="nav-ins" onclick="showPage('ins')">성공한 상업 슬로건</div>
+                <div class="nav-item" id="nav-val" onclick="showPage('val')">슬로건의 가치</div>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">모드 전환</button>
+        </nav>
+
+        <section id="page-gen" class="page active">
+            <div class="hero">
+                <h1>ENGINEERING THE<br><span class="brand-highlight">SloganSynth</span></h1>
+                <p>데이터 연산을 통해 브랜드의 정체성을 날카롭게 제련합니다. 톤에 최적화된 5가지 전략 옵션을 확인하십시오.</p>
+            </div>
+            <div class="generator-box">
+                <span class="label">01. 브랜드 키워드 입력</span>
+                <input type="text" id="brand-name" placeholder="상호명 또는 비즈니스 핵심 단어">
+                <span class="label">02. 데이터 출력 톤 선택</span>
+                <div class="tone-grid">
+                    <div class="tone-card active" onclick="selectTone(this, 'premium')"><i class="fas fa-crown"></i><span>프리미엄 💎</span></div>
+                    <div class="tone-card" onclick="selectTone(this, 'trust')"><i class="fas fa-shield-alt"></i><span>신뢰/정직 🤝</span></div>
+                    <div class="tone-card" onclick="selectTone(this, 'trendy')"><i class="fas fa-bolt"></i><span>혁신/기술 🚀</span></div>
+                    <div class="tone-card" onclick="selectTone(this, 'emotional')"><i class="fas fa-heart"></i><span>감성/경험 ✨</span></div>
+                </div>
+                <button class="btn-main" onclick="generate()">슬로건 생성</button>
+                <div id="result-display" style="margin-top:3rem;"></div>
+            </div>
+        </section>
+
+        <section id="page-ins" class="page">
+            <div class="hero">
+                <h1>COMMERCIAL<br><span class="brand-highlight">VICTORS</span></h1>
+                <p>시장을 장악한 위대한 문장들. 텍스트가 어떻게 자본으로 변하는지 확인하십시오.</p>
+            </div>
+            <div class="grid">
+                <div class="card-sharp" style="border-top: 4px solid var(--primary);">
+                    <h3>MARKET KURLY</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"내일 아침 문 앞까지, 샛별배송."</div>
+                    <p>구체적 편익을 명시하여 물류 시장의 판도를 바꾼 상징적 문구입니다.</p>
+                </div>
+                <div class="card-sharp" style="border-top: 4px solid var(--accent);">
+                    <h3>SIMMONS</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"흔들리지 않는 편안함."</div>
+                    <p>기능적 강점을 감성적 신뢰로 승화시킨 침대 업계의 독보적 철학입니다.</p>
+                </div>
+                <div class="card-sharp" style="border-top: 4px solid var(--primary);">
+                    <h3>APPLE</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"Think Different."</div>
+                    <p>브랜드를 종교의 경지로 끌어올린 시대적 혁신 슬로건입니다.</p>
+                </div>
+                <div class="card-sharp" style="border-top: 4px solid var(--accent);">
+                    <h3>NIKE</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"Just Do It."</div>
+                    <p>전 세계적인 행동주의 열풍을 일으킨 스포츠 정신의 정수입니다.</p>
+                </div>
+                <div class="card-sharp" style="border-top: 4px solid var(--primary);">
+                    <h3>BAEMIN</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"우리가 어떤 민족입니까."</div>
+                    <p>유머와 문화적 자부심을 결합해 플랫폼의 지배력을 강화했습니다.</p>
+                </div>
+                <div class="card-sharp" style="border-top: 4px solid var(--accent);">
+                    <h3>ACE BED</h3>
+                    <div style="font-size: 1.3rem; font-weight: 800; margin: 1rem 0;">"침대는 가구가 아닙니다. 과학입니다."</div>
+                    <p>새로운 카테고리를 창조하여 리더십을 공고히 한 언어 공학의 승리입니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-val" class="page">
+            <div class="hero">
+                <h1>THE POWER OF<br><span class="brand-highlight">IDENTITY</span></h1>
+                <p>슬로건은 보이지 않는 자산입니다. 시장 점유율을 높이는 4가지 핵심 장점을 분석합니다.</p>
+            </div>
+            <div class="grid">
+                <div class="card-sharp">
+                    <h3>ADVANTAGE 01</h3>
+                    <div class="val-title">인지적 지름길 형성</div>
+                    <p>소비자는 복잡한 정보보다 단순한 패턴을 선호합니다. 잘 정제된 문구는 뇌의 정보 처리 과정을 단축시켜 브랜드 기억 효율을 80% 이상 높입니다.</p>
+                </div>
+                <div class="card-sharp">
+                    <h3>ADVANTAGE 02</h3>
+                    <div class="val-title">심리적 소유권 확보</div>
+                    <p>경쟁사가 기술이나 가격은 따라 할 수 있어도, 당신이 선점한 언어적 이미지는 뺏을 수 없습니다. 시장에서 독보적인 '말의 영토'를 구축합니다.</p>
+                </div>
+                <div class="card-sharp">
+                    <h3>ADVANTAGE 03</h3>
+                    <div class="val-title">마케팅 비용의 자본화</div>
+                    <p>강력한 슬로건은 입소문의 매개체가 됩니다. 사람들이 자발적으로 브랜드를 언급하게 함으로써 매체 광고에 투입되는 막대한 비용을 획기적으로 절감합니다.</p>
+                </div>
+                <div class="card-sharp">
+                    <h3>ADVANTAGE 04</h3>
+                    <div class="val-title">브랜드 로열티 강화</div>
+                    <p>슬로건은 단순한 광고 문구를 넘어 브랜드가 고객에게 전하는 약속입니다. 일관된 메시지는 고객에게 강력한 소속감과 정서적 유대감을 제공합니다.</p>
+                </div>
+            </div>
+
+            <div class="list-box">
+                <h2 style="color:var(--accent); margin-bottom:2rem;">5 Rules of Success</h2>
+                <div class="list-item"><b style="color:var(--primary); min-width:30px;">01</b><div><b>단순성:</b> 3초 안에 읽히고, 한 번에 이해되어야 합니다.</div></div>
+                <div class="list-item"><b style="color:var(--primary); min-width:30px;">02</b><div><b>리듬감:</b> 입안에서 맴도는 운율이 기억을 연장시킵니다.</div></div>
+                <div class="list-item"><b style="color:var(--primary); min-width:30px;">03</b><div><b>구체성:</b> 모호한 아름다움보다 확실한 이득을 제안하십시오.</div></div>
+                <div class="list-item"><b style="color:var(--primary); min-width:30px;">04</b><div><b>정서:</b> 이성적인 논리보다 감성적인 끌림이 결제를 유도합니다.</div></div>
+                <div class="list-item"><b style="color:var(--primary); min-width:30px;">05</b><div><b>확장성:</b> 유행이 아닌, 브랜드의 10년을 지탱할 뿌리여야 합니다.</div></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentTone = 'premium';
+        const data = {
+            premium: ["완벽의 기준이 되는 단 하나의 정점.", "선망을 넘어선 절대적 가치.", "당신의 격조를 완성하는 무언의 선언.", "깊이의 차이가 만드는 압도적 존재감.", "타협하지 않는 철학의 고귀함."],
+            trust: ["신념이 만드는 가장 단단한 약속.", "결과로 증명하는 확실한 신뢰.", "내일의 성장을 담보하는 굳건한 동반자.", "투명함이 빚어낸 확실한 확신.", "원칙을 지키는 기술의 견고함."],
+            trendy: ["흐름의 중심에 서는 압도적 감각.", "상상이 비즈니스의 미래가 되는 지점.", "일상에 던지는 가장 명쾌한 혁신.", "한계를 넘어서는 진보된 경험.", "세상의 속도보다 앞선 스마트한 연결."],
+            emotional: ["진심이 머무는 특별한 일상의 기록.", "소중한 순간을 함께 어루만지는 시선.", "마음과 마음을 잇는 따뜻한 온도.", "당신의 이야기가 브랜드가 되는 순간.", "삶의 결을 채우는 부드러운 연결."]
+        };
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            document.getElementById('nav-' + id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+
+        function selectTone(el, tone) {
+            document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            currentTone = tone;
+        }
+
+        function generate() {
+            const name = document.getElementById('brand-name').value.trim() || "브랜드";
+            const display = document.getElementById('result-display');
+            display.innerHTML = '<p style="color:var(--primary); font-weight:900; letter-spacing:2px;">[ ANALYZING DATA... ]</p>';
+            
+            setTimeout(() => {
+                display.innerHTML = '<h4 style="margin-bottom:1.5rem; color:var(--primary); font-size:0.7rem; letter-spacing:2px;">[ GENERATED STRATEGIES ]</h4>';
+                const selected = data[currentTone];
+                selected.forEach((slogan, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.style.animation = `fadeIn 0.4s ease-out ${index * 0.1}s forwards`;
+                    item.innerHTML = `<div class="res-num">0${index + 1}</div><div class="res-text">"${name}, ${slogan}"</div>`;
+                    display.appendChild(item);
+                });
+            }, 700);
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
